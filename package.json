@@ -6,11 +6,75 @@
   "main": "main.js",
   "author": "Aman for Windows",
   "license": "MIT",
+  "homepage": "https://github.com/M3allem26/Aman4Win",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/M3allem26/Aman4Win.git"
+  },
   "scripts": {
     "start": "electron .",
-    "smoke": "electron . --smoke"
+    "smoke": "electron . --smoke",
+    "pack": "electron-builder --dir --publish never",
+    "dist": "electron-builder --win --publish never"
   },
   "devDependencies": {
-    "electron": "latest"
+    "electron": "latest",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "dev.aman.windows",
+    "productName": "Aman",
+    "copyright": "Copyright © 2026 Aman4Win contributors",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "overlay-preload.js",
+      "LICENSE",
+      "shared/**/*",
+      "renderer/index.html",
+      "renderer/overlay.html",
+      "renderer/reminder.html",
+      "renderer/*.css",
+      "renderer/js/*.js",
+      "renderer/data/*.js",
+      "renderer/data/cities.json",
+      "assets/icon.png",
+      "assets/icon.ico",
+      "assets/tray.png",
+      "assets/tray-16.png"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "artifactName": "Aman4Win-${version}-win-${arch}.${ext}",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] },
+        { "target": "zip", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "artifactName": "Aman4Win-Setup-${version}.${ext}",
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Aman",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Aman4Win-${version}-portable.${ext}",
+      "requestExecutionLevel": "user"
+    }
   }
 }

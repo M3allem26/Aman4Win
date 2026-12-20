@@ -18,7 +18,21 @@ A calm, offline-first Windows desktop app inspired by **Aman: Muslim Digital Pro
 
 *Home, Quran, Protect, Habits and the pause overlay in dark theme; Settings in light theme; the full-screen prayer reminder in preview mode (real reminders add "I prayed" and "Remind me in 10 min").*
 
-## Run it
+## Download & install
+
+Prebuilt Windows 10/11 (x64) builds are on the [Releases page](https://github.com/M3allem26/Aman4Win/releases/latest):
+
+| File | Size | What it is |
+| --- | --- | --- |
+| `Aman4Win-Setup-1.0.0.exe` | 116.5 MB | **Installer (recommended).** One click, installs for your user (no admin), creates Desktop + Start Menu shortcuts and opens Aman. Uninstall from Windows Settings → Apps. |
+| `Aman4Win-1.0.0-portable.exe` | 106 MB | **Portable app.** One file, no installation; it extracts to a temp folder on launch (about 10–15 s). Settings still live in `%APPDATA%\Aman`. |
+| `Aman4Win-1.0.0-win-x64.zip` | 147 MB | **Unpacked build.** Extract anywhere and run `Aman.exe`. |
+
+> **Unsigned build:** there is no code-signing certificate yet, so Windows SmartScreen may warn *"Windows protected your PC"* on first run. Choose **More info → Run anyway**. The installer is per-user and does not require administrator rights; administrator permission is only requested (via UAC) when you actually turn on website blocking.
+>
+> **Portable caveat:** the "Start Aman when I sign in to Windows" toggle works reliably with the installed version, not the portable exe (its temp path changes each launch).
+
+## Run from source
 
 1. Install [Node.js](https://nodejs.org) (v18 or newer; tested on Node 26 / Electron 45).
 2. Double-click **`Start Aman.bat`**.
@@ -36,8 +50,10 @@ Other commands:
 | Command | What it does |
 | --- | --- |
 | `npm run smoke` | Boots the window invisibly, waits for the renderer to report ready, prints `SMOKE_READY {...}` and exits — a quick health check after edits. |
+| `npm run pack` | Quick unpacked build in `dist/win-unpacked/` (run `dist\win-unpacked\Aman.exe`). |
+| `npm run dist` | Builds the release files into `dist/` with electron-builder: NSIS installer, portable exe and zip. |
 
-Requires Windows 10/11. An internet connection is only needed for the **ayah-by-ayah recitation** (streamed from everyayah.com) — everything else works offline.
+Requires Windows 10/11 (x64 for the prebuilt releases). An internet connection is only needed for the **ayah-by-ayah recitation** (streamed from everyayah.com) — everything else works offline.
 
 ## What's inside
 
@@ -124,9 +140,11 @@ aman-windows/
 │  ├─ icon.png, icon.ico, tray.png, tray-16.png
 │  └─ screenshots/         README screenshots (home, quran, protect, habits, settings, overlay, reminder)
 ├─ scripts/                merge_quran.py, gen_cities.py, gen_icon.py (data/icon generation)
-├─ package.json
+├─ package.json            App manifest + electron-builder config (installer, portable, zip)
 └─ package-lock.json
 ```
+
+`npm run dist` writes to `dist/` (git-ignored) and embeds only the runtime files above in `app.asar` — the raw `quran.json`, screenshots and scripts stay out of the package.
 
 The renderer loads data as `<script>` globals because `fetch()` of local files is unreliable under `file://`. The CSP forbids inline scripts and remote scripts; everything runs from local files except ayah audio streams (`media-src https://everyayah.com`).
 
