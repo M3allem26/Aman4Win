@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aman — Prayer time</title>
+  <link rel="stylesheet" href="dialog.css" />
+</head>
+<body class="dlg-body dlg-reminder reminder">
+  <div class="stars"></div>
+  <div class="glow-orb a"></div>
+  <main class="card" role="dialog" aria-label="Prayer reminder">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d7a5c" /><stop offset="1" stop-color="#08241b" /></linearGradient>
+          <mask id="rm"><rect width="64" height="64" fill="#fff" /><circle cx="38.6" cy="28.8" r="14.4" fill="#000" /></mask>
+        </defs>
+        <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#rb)" stroke="rgba(232,195,122,.3)" stroke-width="1" />
+        <circle cx="29.5" cy="32.5" r="16.5" fill="#e8c37a" mask="url(#rm)" />
+        <polygon points="44.2,18.6 45.6,22.4 49.4,23.8 45.6,25.2 44.2,29 42.8,25.2 39,23.8 42.8,22.4" fill="#f6e2b3" />
+      </svg>
+      <span>Aman</span><span class="ar">أمان</span>
+    </div>
+    <div class="eyebrow" id="eyebrow">It's time to pray</div>
+    <div class="reminder-prayer">
+      <div class="reminder-ar" id="prayer-ar" lang="ar" dir="rtl"></div>
+      <div class="reminder-name" id="prayer-name"></div>
+      <div class="reminder-time" id="prayer-time"></div>
+    </div>
+    <p class="lead">Hayya 'alas-salah — come to prayer. Everything else can wait a few minutes.</p>
+    <section class="verse" aria-label="Reminder verse">
+      <div class="verse-ar" id="verse-ar" lang="ar" dir="rtl"></div>
+      <div class="verse-en" id="verse-en"></div>
+      <div class="verse-ref" id="verse-ref"></div>
+    </section>
+    <div class="actions">
+      <button class="btn primary" id="btn-prayed" type="button">I prayed</button>
+      <button class="btn accent" id="btn-snooze" type="button">Remind me in 10 min</button>
+      <button class="btn ghost" id="btn-later" type="button">Later</button>
+    </div>
+    <div class="foot-hint">
+      <span id="foot-note">Marking “I prayed” logs this prayer for today</span>
+      <span class="dot"></span>
+      <span id="auto-hint">Closes automatically in 5:00</span>
+    </div>
+  </main>
+  <script src="data/quran-data.js"></script>
+  <script src="data/verses.js"></script>
+  <script src="js/reminder.js"></script>
+</body>
+</html>

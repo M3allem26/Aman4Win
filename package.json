@@ -1,0 +1,16 @@
+{
+  "name": "aman-windows",
+  "productName": "Aman",
+  "version": "1.0.0",
+  "description": "Aman — a Muslim digital protector for Windows: prayer times, Quran reader, habits, focus sessions and haram content blocking.",
+  "main": "main.js",
+  "author": "Aman for Windows",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron . --smoke"
+  },
+  "devDependencies": {
+    "electron": "latest"
+  }
+}
